@@ -1,0 +1,51 @@
+name: Verify faucet
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FAUCET_MODE: mock
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Keep main and version tags free of instance settings
+        if: github.ref == 'refs/heads/main' || github.base_ref == 'main' || startsWith(github.ref, 'refs/tags/v')
+        run: pnpm check:upstream
+      - name: Check release version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: node -e "if ('v' + require('./package.json').version !== process.env.GITHUB_REF_NAME) throw Error('Tag must match package.json')"
+      - name: Require both instance files on deploy and PRs targeting deploy
+        if: github.ref == 'refs/heads/deploy' || github.base_ref == 'deploy'
+        run: pnpm check:instance
+      - run: pnpm check:config
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - name: Boot the configured instance in mock mode
+        if: github.ref == 'refs/heads/deploy' || github.base_ref == 'deploy'
+        run: pnpm test:instance
+      - run: pnpm check:deploy
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - run: pnpm test:docker
+      - run: pnpm skills:pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: faucet-skills
+          path: |
+            artifacts/faucet-setup.zip
+            artifacts/faucet-security.zip
+            artifacts/faucet-deploy.zip
+            artifacts/faucet-sync.zip
+          if-no-files-found: error

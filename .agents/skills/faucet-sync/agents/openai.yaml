@@ -1,0 +1,4 @@
+interface:
+  display_name: "Faucet Sync"
+  short_description: "Sync upstream changes and preserve your faucet settings"
+  default_prompt: "Use $faucet-sync to review upstream changes, migrate my fork’s public configuration and check the update in mock mode."

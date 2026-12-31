@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.env*
+!.env.example
+# Commit public config/site.json and config/chains.json on your fork's deploy branch.
+data/
+*.db
+*.db-*
+*.sqlite*
+*.log
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+coverage/
+artifacts/

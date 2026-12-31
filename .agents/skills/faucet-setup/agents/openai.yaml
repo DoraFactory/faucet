@@ -1,0 +1,4 @@
+interface:
+  display_name: "Faucet Setup"
+  short_description: "Set up a fork, networks, branding and claim limits"
+  default_prompt: "Use $faucet-setup to configure my faucet fork and preview it locally in mock mode."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Faucet Deploy"
+  short_description: "Prepare a single-instance Docker or Railway deployment"
+  default_prompt: "Use $faucet-deploy to prepare a Railway deployment and verify persistence without submitting a live claim."

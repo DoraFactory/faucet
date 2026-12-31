@@ -1,0 +1,112 @@
+{
+  "chains": [
+    {
+      "enabled": true,
+      "paused": false,
+      "id": "atlas",
+      "name": "Atlas Testnet",
+      "type": "cosmos",
+      "chainId": "atlas-test-1",
+      "addressPrefix": "atlas",
+      "rpc": "https://rpc.atlas.example.com",
+      "explorer": "https://atlas.example.com/tx/{hash}",
+      "token": {
+        "symbol": "TEST",
+        "denom": "utest",
+        "decimals": 6
+      },
+      "claim": {
+        "amount": "10",
+        "cooldownHours": 24,
+        "maxPerAddress": 1,
+        "maxPerIp": 10,
+        "dailyBudget": "10000",
+        "minimumReserve": "5",
+        "lowBalanceThreshold": "100",
+        "dailyFeeBudget": "5000000"
+      },
+      "fee": {
+        "amount": "5000",
+        "denom": "utest",
+        "gas": "200000"
+      },
+      "wallet": {
+        "mnemonicEnv": "ATLAS_MNEMONIC",
+        "hdPath": "m/44'/118'/0'/0/0"
+      }
+    },
+    {
+      "enabled": true,
+      "paused": false,
+      "id": "orbit",
+      "name": "Orbit Testnet",
+      "type": "evm",
+      "chainId": "123456",
+      "rpcEnv": "ORBIT_RPC_URL",
+      "explorer": "https://orbit.example.com/tx/{hash}",
+      "token": {
+        "symbol": "ORB",
+        "denom": "wei",
+        "decimals": 18
+      },
+      "claim": {
+        "amount": "0.1",
+        "cooldownHours": 24,
+        "maxPerAddress": 1,
+        "maxPerIp": 10,
+        "dailyBudget": "100",
+        "minimumReserve": "0.01",
+        "lowBalanceThreshold": "1",
+        "dailyFeeBudget": "1000000000000000000"
+      },
+      "maxGas": 100000,
+      "maxFeePerGas": "100000000000",
+      "wallet": {
+        "privateKeyEnv": "ORBIT_PRIVATE_KEY"
+      },
+      "confirmations": 2
+    },
+    {
+      "enabled": true,
+      "paused": false,
+      "id": "prism",
+      "name": "Prism Testnet",
+      "type": "ethermint",
+      "chainId": "123457",
+      "addressPrefix": "prism",
+      "rpc": "https://rpc.prism.example.com",
+      "explorer": "https://prism.example.com/tx/{hash}",
+      "token": {
+        "symbol": "PRM",
+        "denom": "aprm",
+        "decimals": 18
+      },
+      "claim": {
+        "amount": "5",
+        "cooldownHours": 24,
+        "maxPerAddress": 1,
+        "maxPerIp": 10,
+        "dailyBudget": "5000",
+        "minimumReserve": "1",
+        "lowBalanceThreshold": "50",
+        "dailyFeeBudget": "1000000000000000000"
+      },
+      "maxGas": 100000,
+      "maxFeePerGas": "100000000000",
+      "wallet": {
+        "privateKeyEnv": "PRISM_PRIVATE_KEY"
+      },
+      "confirmations": 2
+    }
+  ],
+  "protection": {
+    "requestsPerMinute": 30,
+    "failuresPerMinute": 8,
+    "failureCooldownSeconds": 120,
+    "maxQueuePerChain": 12,
+    "maxQueueWaitSeconds": 25,
+    "checkIntervalSeconds": 30,
+    "staleBlockSeconds": 180,
+    "pendingAlertSeconds": 300
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Faucet",
+  "title": "Testnet Faucet",
+  "description": "Get {symbol} tokens for transactions on {network}.",
+  "logo": "/branding/logo.svg",
+  "favicon": "/branding/logo.svg",
+  "theme": {
+    "primary": "#FF6600",
+    "background": "#F7F7F9",
+    "surface": "#FFFFFF",
+    "text": "#21212C",
+    "border": "#E4E4EA",
+    "radius": 20,
+    "success": "#087854",
+    "error": "#BE123C"
+  },
+  "links": {
+    "website": "",
+    "documentation": "",
+    "github": "",
+    "discord": ""
+  },
+  "features": {
+    "showBalance": true,
+    "showFaucetAddress": true,
+    "showFooter": true,
+    "turnstile": true,
+    "showClaimCountdown": true,
+    "rememberNetwork": true
+  },
+  "language": "en",
+  "colorMode": "light",
+  "announcement": "",
+  "refresh": {
+    "balanceSeconds": 60
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Faucet Security"
+  short_description: "Check testnet faucet secrets and payout safeguards"
+  default_prompt: "Use $faucet-security to review my faucet configuration for credential exposure and unsafe payout rules."

@@ -1,0 +1,18 @@
+services:
+  faucet:
+    build: .
+    ports:
+      - "127.0.0.1:${FAUCET_PORT:-3000}:3000"
+    env_file:
+      - path: .env.docker
+        required: false
+        format: raw
+    environment:
+      PORT: "3000"
+      DATABASE_PATH: /data/faucet.db
+    volumes:
+      - faucet-data:/data
+    restart: unless-stopped
+
+volumes:
+  faucet-data:
