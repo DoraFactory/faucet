@@ -19,6 +19,8 @@ Reply in the user's language. Locate the target checkout with `config/chains.exa
 3. Verify both public JSON files for live mode. Check chain IDs, exclusive signers, address normalization, trusted IP source, request/failure limits and chain pauses. Check Turnstile (default on), exact `TURNSTILE_HOSTNAMES` and the `claim` action. Verify idempotency on disconnect, concurrent requests and failed ledger writes.
 4. Check the rolling payout budget in display tokens and `claim.dailyFeeBudget` in atomic fee units separately. Review signed fee upper bounds including failures. Check one writer, persistent SQLite storage, backups and ledger compatibility with rollback. Docker and Railway need a persistent `/data` mount. `pnpm test:docker` verifies a disposable local volume only.
 
+When reviewing a skill release, run `pnpm skills:pack` in the trusted checkout. Verify each ZIP in `artifacts/` contains only the matching skill's `SKILL.md` and `agents/openai.yaml`. CI checks packaging without publishing the archives.
+
 ## Pending transfers
 
 Use `docs/security.md`. Inspect sanitized network alerts and cross-check readiness in `/api/health`. Background receipt checks continue for enabled networks when payouts are paused. If authorized to inspect the ledger, use `pnpm claims list` or `node /app/scripts/claims.mjs list` with the correct `DATABASE_PATH`. Keep identifiers local. Report counts and ages only.

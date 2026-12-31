@@ -92,7 +92,9 @@ pnpm check:deploy
 
 ## 可选的 AI Skill
 
-源码已包含[四个 Skill](.agents/skills/)。如需单独下载，可从可信版本的 **Verify faucet** 成功运行记录中下载 `faucet-skills`，也可以安装 `zip` 后执行 `pnpm skills:pack` 在本地打包。将需要的 ZIP 解压到匹配版本项目的 `.agents/skills/` 中。压缩包包含操作指南和工具元数据，使用时仍需项目源码。
+源码已包含[四个 Skill](.agents/skills/)，克隆仓库后即可使用。**Verify faucet** 工作流会验证打包是否成功，生成的 ZIP 仅保留在运行环境中，不会上传到 GitHub Actions。
+
+如需单独的 ZIP，安装 `zip` 后在项目根目录执行 `pnpm skills:pack`。`artifacts/` 下会为每个 Skill 生成一个压缩包，例如 `artifacts/faucet-setup.zip`。如果 GitHub Release 附带了 Skill 压缩包，也可以下载对应版本。将需要的 ZIP 解压到匹配版本项目的 `.agents/skills/` 中。压缩包包含操作指南和工具元数据，使用时仍需项目源码。
 
 | Skill | 可以这样提问 |
 | --- | --- |

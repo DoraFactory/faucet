@@ -12,6 +12,8 @@ Reply in the user's language. Locate the checkout containing the project's `Dock
 1. Read `docs/fork.md`, `docs/deployment.md` and `docs/security.md`. Identify the fork's reviewed `deploy` revision and the previous known-good commit. Check both public JSON files and custom artwork. Resolve missing settings using the setup guide. For upgrades check `CHANGELOG.md`, data compatibility and backups before rollout.
 2. Use a clean checkout without private environment files or live credentials. Run `pnpm install --frozen-lockfile`, `pnpm check:instance`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:instance` and `pnpm check:deploy`. Use `pnpm test:docker` with a local Docker daemon to verify container recreation on a disposable volume. Record skipped checks and audit failures. Resolve blockers before enabling live payouts.
 
+CI runs `pnpm skills:pack` as a packaging check. Deploy from the reviewed source branch without waiting for an Actions artifact. For an authorized release that includes skills, build the four ZIPs locally from that revision and attach only those files from `artifacts/`.
+
 ## Build from source
 
 - **Railway** — connect the operator's fork, choose `deploy` as the trigger branch and the directory containing `Dockerfile` as the root. Verify the push workflow is active and enable **Wait for CI** for an authorized rollout. Keep the default start command and assigned `PORT`. Set the health check to `/api/health` with a 120-second timeout in service settings. Restrict rollout access and keep live variables away from PR previews and untrusted code. Builds can receive sealed variables.

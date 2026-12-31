@@ -9,6 +9,8 @@ Reply in the user's language. A downloaded skill requires the matching app sourc
 
 Never solicit, display or store a mnemonic, private key, authenticated RPC URL or Turnstile secret. Work with environment variable **names** only. Do not open private environment files. If a user shared a credential, omit it from replies and recommend replacement before use.
 
+The checkout includes all four skills under `.agents/skills/`. For a standalone copy, run `pnpm skills:pack` with `zip` installed and use `artifacts/faucet-setup.zip`, or use a matching GitHub Release asset if available. CI verifies packaging without uploading the ZIPs.
+
 ## Start or reuse an instance
 
 1. For a new GitHub installation, follow `docs/fork.md`. Use **Fork** on the trusted upstream, clone the user's fork as `origin`, then add the original repository as `upstream` if missing. Verify existing remotes without displaying credentials. Forks of public repositories are public. Only create a fork, push or open a PR when authorized. A guide request needs no repository changes.

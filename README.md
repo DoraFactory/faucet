@@ -92,7 +92,9 @@ See [sync commands, conflict resolution and rollback](docs/fork.md). Pause payou
 
 ## Optional AI skills
 
-The [four skills](.agents/skills/) ship with the source. For a separate download, get `faucet-skills` from a successful trusted **Verify faucet** workflow run or run `pnpm skills:pack` with `zip` installed. Extract the selected ZIP into the matching checkout’s `.agents/skills/` directory. Each ZIP contains the guide and tool metadata. You still need the source checkout.
+The [four skills](.agents/skills/) ship with the source and are ready to use in a checkout. **Verify faucet** tests packaging on every CI run. The ZIPs stay on the runner and are never uploaded as Actions artifacts.
+
+For a separate ZIP, install `zip` and run `pnpm skills:pack` from the project root. This creates one archive per skill in `artifacts/`, such as `artifacts/faucet-setup.zip`. If a GitHub Release includes skill ZIPs, you can also download the one matching your version. Extract it into the matching checkout’s `.agents/skills/` directory. Each archive contains the guide and tool metadata. You still need the project source.
 
 | Skill | Example request |
 | --- | --- |

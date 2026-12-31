@@ -8,7 +8,7 @@
 
 - Configure Cosmos SDK, EVM and Ethermint testnets with public JSON. Customize the theme, logo and network-aware subtitle. Preview claims in memory before connecting a testnet signer.
 - Build from the fork's source with the included Dockerfile. Keep public instance settings on `deploy`. Use `pnpm config:init` once, then `pnpm check:instance` and, after building, `pnpm test:instance`.
-- Upstream and deployment branches have separate CI checks. The four downloadable skills cover setup, safety, deployment and upstream sync.
+- Upstream and deployment branches have separate CI checks. The four bundled skills cover setup, safety, deployment and upstream sync. CI runs `pnpm skills:pack` without uploading Actions artifacts. Run the same command locally to generate the four ZIPs in `artifacts/`.
 - Claims use durable request IDs and a rolling token budget. A second budget limits recorded fees even on failure. Bounded signing queues, request throttles and verification checks run before broadcast.
 - Track network health, block progress, low funds and pending transactions independently. Pause one network without stopping receipt checks. Use `pnpm claims list` and the [recovery guide](docs/security.md) to investigate stuck transfers.
 - Configure English or Simplified Chinese, light or dark appearance, announcements, refresh intervals, network memory and countdowns. Interrupted requests can resume status checks in the same browser tab.

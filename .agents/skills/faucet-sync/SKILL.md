@@ -37,6 +37,8 @@ List conflicts with `git diff --name-only --diff-filter=U`. Preserve the instanc
 
 Live deployments require both JSON files. Check existing `features.turnstile` explicitly. It defaults on, but a prior `false` remains effective. For enabled sites check the site key, secret and exact host list in `TURNSTILE_HOSTNAMES` by name only. Review `claim.dailyFeeBudget` in atomic units of the fee currency, including the fallback when omitted. Keep prior fees and pending payments in mind when setting the new limit.
 
+Use the updated `.agents/skills/` from the merged source. For separately installed skills, run `pnpm skills:pack` on the reviewed revision to refresh the ZIPs in `artifacts/`. CI checks packaging without uploading the archives.
+
 ## Validate and deliver
 
 Review incoming build scripts, CI and dependency changes before executing them. In a clean mock environment with the repository's pinned pnpm, run these commands on the candidate.
