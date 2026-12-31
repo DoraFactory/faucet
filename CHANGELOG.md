@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+## 1.0.0 — 2026-12-31
+
 ### First source release
 
 - Configure Cosmos SDK, EVM and Ethermint testnets with public JSON. Customize the theme, logo and network-aware subtitle. Preview claims in memory before connecting a testnet signer.
